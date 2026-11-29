@@ -3,7 +3,7 @@
   "name": "com.yedabase/yedabase",
   "title": "YedaBase",
   "description": "Search and open investor records: family offices, VCs, funds of funds, permanent capital, RIAs.",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "websiteUrl": "https://yedabase.com",
   "remotes": [
     {
