@@ -23,7 +23,7 @@ Version 1.1.0 (15 Oct 2026) adds the YedaBase Agent: playbooks, resources, help,
 
 | Name | Title | Read-only | What it returns |
 | --- | --- | --- | --- |
-| `search_investors` | Search investors | Yes | Firms matching structured filters (category, type, region, country, domains, stage, `updated_since` and more), 25 per page, with decision-maker counts, upcoming events and the suggested route. On the free preview: teasers. |
+| `search_investors` | Search investors | Yes | Firms matching structured filters (category, type, region, country, domains, stage, countries invested in, investment approach, real estate role, property types, latest fund date, first fund, last investment, `updated_since` and more), 25 per page, with decision-maker counts, upcoming events and the suggested route. On the free preview: teasers. |
 | `get_investor` | Open an investor | Yes | One firm's full record: overview, inclusion evidence, category fields, decision-makers with contacts under the contacts-restricted rule, philanthropy, news, events, sources, data date and the suggested route (with its evidence and next action). On the free preview: the teaser unless the firm is unlocked. |
 | `get_angles` | Conversation angles | Yes | Possible conversation angles for one firm: shared events and podcasts, shared causes, similar investors. Never relationships. |
 | `list_fields` | Fields and categories | Yes | Investor categories, their types, field definitions, allowed values and the rules for placeholders and restricted contacts. |
@@ -39,7 +39,7 @@ Version 1.1.0 (15 Oct 2026) adds the YedaBase Agent: playbooks, resources, help,
 | `save_to_list` | Save firms to a list | No (adds to your list; idempotent) | Adds firms to one of your lists by name, creating it when missing; returns added and already present (annual plan, workspace scope). |
 | `add_note` | Add a firm note | No (adds a note; idempotent) | A note on one firm, signed by you and shared with your workspace, up to 2,000 characters (annual plan, workspace scope). |
 | `workspace_note` | Workspace note | No (replaces that note; idempotent) | Reads or replaces one note with a fixed name: about-us, connectors, events, team (shared); voice, yb-preferences, send-log (per person) (annual plan, workspace scope). |
-| `export_list` | Export a list | No (debits the export pool once per list per day; idempotent) | A list in the 66-column export shape plus the suggested route, 200 rows per page; up to 300 contacts per export (annual plan, workspace scope). |
+| `export_list` | Export a list | No (each firm counts once per seat per month toward the allowance of 500 firms opened; firms already opened this month are free) | A list in the 81-column export shape plus the suggested route and the source link behind each value, 200 rows per page; up to 300 contacts per export (annual plan, workspace scope). |
 | `unlock_investor` | Unlock an investor (free preview) | No (spends one of 10 preview unlocks; idempotent) | Opens one firm's full record on the free preview and returns the unlocks left. |
 
 Every tool works on YedaBase's own dataset and your own workspace only (`openWorldHint: false`). No tool deletes anything, and no tool changes YedaBase records; the write tools change only your own lists and notes, on your request.
@@ -48,7 +48,7 @@ Every tool works on YedaBase's own dataset and your own workspace only (`openWor
 
 | URI | Type | What it holds |
 | --- | --- | --- |
-| `yedabase://index` | text/csv | Hashed firm index: sha256 of each live firm's root domain and name slug, with counts, flags and `data_version`. Used to match your own list on your machine; nothing in it is a record. |
+| `yedabase://index` | text/csv | Hashed firm index: sha256 of each live firm's root domain and name slug, with counts, yes/no availability columns and `data_version`. Used to match your own list on your machine; nothing in it is a record. |
 | `yedabase://adv-cache` | text/csv | Public SEC Form ADV extract, refreshed quarterly, with its as-of date. |
 | `yedabase://vocabulary` | application/json | Field definitions, allowed values, one inclusion sentence per category and fit terms. |
 | `yedabase://help` | text/markdown | The YedaBase help library, one section per topic. |
